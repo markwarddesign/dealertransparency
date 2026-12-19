@@ -394,6 +394,9 @@
 /* Whisp: full concept */
 .wh-title { font-size: clamp(2.25rem, 4.2vw, 3.75rem); line-height: 0.98; }
 .wh-title span { margin-top: var(--space-2); }
+.wh-brand { display: flex; align-items: center; gap: var(--space-4); flex-wrap: wrap; }
+.wh-brand img { display: block; height: clamp(56px, 6vw, 80px); width: auto; margin-left: -6px; }
+.wh-friction { margin-top: var(--space-6); font-family: var(--font-display); font-weight: 700; font-size: clamp(1.25rem, 2vw, 1.625rem); text-transform: uppercase; letter-spacing: 0.01em; color: var(--color-on-night); text-wrap: pretty; }
 .wh-top { align-items: start; }
 @media (min-width: 1000px) { .wh-copy { padding-left: var(--space-8); border-left: 1px solid var(--color-rule-night-2); margin-top: var(--space-12); } }
 .wh-strong { margin-top: var(--space-5) !important; font-weight: 700; color: var(--color-on-night) !important; }

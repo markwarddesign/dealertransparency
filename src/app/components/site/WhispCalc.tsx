@@ -51,12 +51,12 @@ export default function WhispCalc() {
           </li>
           <li>
             <b>{fmt(taps)}+</b>
-            <strong>50%+ choose Whisp</strong>
+            <strong>50%+ choose Whisp Drive</strong>
             <span>Modeled channel preference</span>
           </li>
           <li className="is-result">
             <b>{range(taps * 0.3, taps * 0.4)}</b>
-            <strong>Potential Whisp leads</strong>
+            <strong>Potential Whisp Drive leads</strong>
             <span>
               30–40% of {fmt(taps)} taps<sup>2</sup>
             </span>

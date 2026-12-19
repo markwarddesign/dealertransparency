@@ -235,7 +235,7 @@ export default function MilesPage() {
           <h2 className="h-section">Where MILES fits on the dash.</h2>
           <p>
             MILES is the moment of truth at the desk.{" "}
-            <Link href="/whisp">Whisp</Link> captures the shopper,{" "}
+            <Link href="/whisp">Whisp Drive</Link> captures the shopper,{" "}
             <Link href="/radar">RADAR</Link> keeps it alive through a long
             buying cycle, <Link href="/bos">BOS</Link> shows you what happened
             in it, and MILES makes the deal clear when the customer sits

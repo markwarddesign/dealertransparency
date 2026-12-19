@@ -137,7 +137,7 @@ export default function ConsultingPage() {
             <figcaption className="hp-body">
               <p className="hp-name">Matt Ward</p>
               <p className="hp-role">
-                Founder, 4WARD Consulting and Dealer Transparency · Whisp
+                Founder, 4WARD Consulting and Dealer Transparency · Whisp Drive
                 partner
               </p>
               <a
@@ -222,7 +222,7 @@ export default function ConsultingPage() {
             The same thinking runs through our instruments:{" "}
             <Link href="/bos">BOS</Link> for behavioral intelligence,{" "}
             <Link href="/radar">RADAR</Link> for long-cycle follow-up, and{" "}
-            <Link href="/whisp">Whisp</Link> for lead capture.
+            <Link href="/whisp">Whisp Drive</Link> for lead capture.
           </p>
         </div>
       </section>

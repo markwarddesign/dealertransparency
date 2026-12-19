@@ -5,7 +5,7 @@ import Link from 'next/link';
 import Wordmark from './Wordmark';
 
 const links = [
-  { href: '/whisp', label: 'Whisp' },
+  { href: '/whisp', label: 'Whisp Drive' },
   { href: '/radar', label: 'RADAR' },
   { href: '/bos', label: 'BOS' },
   { href: '/pace', label: 'PACE' },

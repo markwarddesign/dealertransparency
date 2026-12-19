@@ -79,10 +79,10 @@ export default function Home() {
             <li className="is-partner">
               <Link href="/whisp">
                 <span className="j-step">Capture · partner</span>
-                <span className="j-name">Whisp</span>
+                <span className="j-name">Whisp Drive</span>
                 <span className="j-tag">Turn more shoppers into leads.</span>
                 <span className="j-what">Remove traditional lead form friction.</span>
-                <span className="j-more">Explore Whisp</span>
+                <span className="j-more">Explore Whisp Drive</span>
               </Link>
             </li>
             <li>
@@ -187,7 +187,7 @@ export default function Home() {
             <img className="founder-photo" src="/team/matt-ward.jpg" alt="Matt Ward" width={520} height={650} />
             <div>
               <p className="founder-name">Matt Ward</p>
-              <p className="founder-role">Founder · 33 years in automotive retail · Whisp partner</p>
+              <p className="founder-role">Founder · 33 years in automotive retail · Whisp Drive partner</p>
               <a className="founder-link" href="https://www.linkedin.com/in/mattward3/" target="_blank" rel="noopener noreferrer">
                 LinkedIn
               </a>
@@ -217,7 +217,7 @@ export default function Home() {
                   <strong>
                     Partner,{' '}
                     <Link href="/whisp" className="ledger-link">
-                      Whisp
+                      Whisp Drive
                     </Link>
                     .
                   </strong>{' '}

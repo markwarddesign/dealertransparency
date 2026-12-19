@@ -185,7 +185,7 @@ export default function RadarPage() {
           <p>
             RADAR doesn&rsquo;t replace your salespeople, your AI tools or your
             CRM. It runs inside the CRM and picks up the customers they&rsquo;ve
-            stopped working. Pair it with <Link href="/whisp">Whisp</Link> to
+            stopped working. Pair it with <Link href="/whisp">Whisp Drive</Link> to
             capture more SRP and VDP shoppers, and with{" "}
             <Link href="/bos">BOS</Link> to understand what happened in
             them.{" "}

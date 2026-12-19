@@ -5,12 +5,12 @@ import Reveal from '../components/home/Reveal';
 import WhispCalc from '../components/site/WhispCalc';
 
 export const metadata: Metadata = {
-  title: 'Whisp — Would you make every customer fill out a form? | Website conversion for dealerships',
+  title: 'Whisp Drive — Do we make customers fill out a form? | Website conversion for dealerships',
   description:
-    'At a 1–2% form-fill rate, most website traffic never becomes a lead. Whisp converts more of the traffic you already buy: two taps, no forms, zero typing, and the lead goes straight into your CRM.',
+    'At a 1–2% form-fill rate, most website traffic never becomes a lead. Whisp Drive converts more of the traffic you already buy: two taps, no forms, zero typing, and the lead goes straight into your CRM.',
 };
 
-const MAIL = 'mailto:ward.matt@me.com?subject=Let%E2%80%99s%20talk%20conversion%20(Whisp)';
+const MAIL = 'mailto:ward.matt@me.com?subject=Let%E2%80%99s%20talk%20conversion%20(Whisp%20Drive)';
 
 export default function WhispPage() {
   return (
@@ -21,13 +21,16 @@ export default function WhispPage() {
         <div className="wrap">
           <div className="wh-top">
             <div>
-              <p className="ph-name">
-                Whisp <small>Capture · partner</small>
+              <p className="ph-name wh-brand">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/brands/whisp-drive.png" alt="Whisp Drive" width={642} height={286} />
+                <small>Capture · partner</small>
               </p>
               <h1 className="ph-title wh-title">
-                Would you make every customer on your lot fill out a form before they could ask a question?{' '}
-                <span>Then why do it on your website?</span>
+                Do we make customers fill out a form when they walk onto our lot before we answer their questions?{' '}
+                <span>Then why do we do it on our website?</span>
               </h1>
+              <p className="wh-friction">Same customer. Same questions. Unnecessary friction.</p>
             </div>
             <div className="wh-copy wh-rate">
               <p className="wh-rate-n">1–2%</p>
@@ -45,10 +48,10 @@ export default function WhispPage() {
         <div className="wrap">
           <h2 className="wh-tool-h">Before you buy more traffic, convert more of it.</h2>
           <div className="wh-tool-sub">
-            <p>Whisp. The ultimate website conversion tool.</p>
+            <p>Whisp Drive. The ultimate website conversion tool.</p>
             <p className="wh-kick">Two taps. No forms. Zero typing.</p>
           </div>
-          <figure className="wf" aria-label="How Whisp works: the shopper taps Tap for Text, a message preloads, and the lead is delivered to your CRM">
+          <figure className="wf" aria-label="How Whisp Drive works: the shopper taps Tap for Text, a message preloads, and the lead is delivered to your CRM">
             <ol className="wf-steps">
               <li className="wf-step">
                 <div className="wf-screen">
@@ -125,7 +128,7 @@ export default function WhispPage() {
 
           <div className="wh-close">
             <div>
-              <p className="wh-close-h">Whisp converts. Your salespeople engage.</p>
+              <p className="wh-close-h">Whisp Drive converts. Your salespeople engage.</p>
               <p>Same website. Same traffic. More opportunities.</p>
             </div>
             <a href={MAIL} className="btn btn-primary btn-lg">
@@ -139,12 +142,12 @@ export default function WhispPage() {
               in digital marketing&rsquo;s next act,&rdquo; March 6, 2026.
             </li>
             <li>
-              Reported Whisp results with timely salesperson follow-up; individual results vary. 50%+ channel choice is a
+              Reported Whisp Drive results with timely salesperson follow-up; individual results vary. 50%+ channel choice is a
               modeling assumption.
             </li>
           </ol>
           <p className="wh-tm">
-            Whisp is a trademark of TapText, LLC. Matt Ward, founder of Dealer Transparency, is a Whisp partner. Call{' '}
+            Whisp<sup>®</sup> is a registered trademark of TapText, LLC. Matt Ward, founder of Dealer Transparency, is a Whisp Drive partner. Call{' '}
             <a href="tel:425-985-8227">425-985-8227</a>.
           </p>
         </div>
