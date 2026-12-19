@@ -5,7 +5,7 @@ import Reveal from '../components/home/Reveal';
 import WhispCalc from '../components/site/WhispCalc';
 
 export const metadata: Metadata = {
-  title: 'Whisp Drive — Do we make customers fill out a form? | Website conversion for dealerships',
+  title: 'Whisp Drive — Would you make a customer fill out a form? | Website conversion for dealerships',
   description:
     'At a 1–2% form-fill rate, most website traffic never becomes a lead. Whisp Drive converts more of the traffic you already buy: two taps, no forms, zero typing, and the lead goes straight into your CRM.',
 };
@@ -27,10 +27,10 @@ export default function WhispPage() {
                 <small>Capture · partner</small>
               </p>
               <h1 className="ph-title wh-title">
-                Do we make customers fill out a form when they walk onto our lot before we answer their questions?{' '}
-                <span>Then why do we do it on our website?</span>
+                Would you make a customer fill out a form before answering their questions on your lot?{' '}
+                <span>Then why make them do it on your website?</span>
               </h1>
-              <p className="wh-friction">Same customer. Same questions. Unnecessary friction.</p>
+              <p className="wh-friction">Same customer. Same intent. More friction.</p>
             </div>
             <div className="wh-copy wh-rate">
               <p className="wh-rate-n">1–2%</p>
