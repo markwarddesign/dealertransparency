@@ -140,10 +140,18 @@ export default function WhispPage() {
         </div>
       </section>
 
-      {/* 4. Quantify the opportunity */}
+      {/* 4. VIN-specific marketing */}
       <section className="ph wh-vs">
         <div className="wrap">
-          <h2 className="vs-title">How many leads are you almost getting?</h2>
+          <div className="vin-top">
+            <h2 className="wh-tool-h">
+              Investing in VIN&#8209;specific marketing? <span>Don&rsquo;t let friction kill your ROI.</span>
+            </h2>
+            <p>
+              You&rsquo;re already paying to deliver high-intent, in-market shoppers directly to your VDPs. Convert more of
+              the traffic you&rsquo;re already paying for.
+            </p>
+          </div>
           <figure className="vs" aria-label="100 CTA clicks: a traditional form produces 5 leads, Whisp Drive produces 30 or more">
             <p className="vs-h">100 CTA clicks. Same intent.</p>
             <div className="vs-cols">
@@ -174,38 +182,46 @@ export default function WhispPage() {
             <p>
               Some dealerships report conversion as high as <b>60%</b>.<sup>3</sup>
             </p>
-            <p className="vin-kick vin-kick-acc">Same traffic. Same intent. Less friction. More leads.</p>
+            <p className="vin-kick vin-kick-acc">Same traffic. Same investment. Better returns.</p>
           </div>
         </div>
       </section>
 
-      {/* 5. Connect it to their marketing investment */}
-      <section className="ph wh-vin">
+      {/* 5. Lead quality */}
+      <section className="ph wh-q">
         <div className="wrap">
-          <div className="vin-top">
-            <h2 className="wh-tool-h">
-              Investing in VIN&#8209;specific marketing? <span>Don&rsquo;t let friction kill your ROI.</span>
-            </h2>
+          <h2 className="q-h">
+            More leads are just the beginning. <span>It&rsquo;s the quality that makes the difference.</span>
+          </h2>
+          <div className="q-cols">
             <div>
-              <p>
-                You&rsquo;re already paying to deliver high-intent, in-market shoppers directly to your VDPs. Convert more
-                of the traffic you&rsquo;re already paying for.
-              </p>
-              <p className="vin-line">Same traffic. Same investment. Better returns.</p>
+              <p className="q-name">Traditional forms</p>
+              <ul className="q-list q-list-x">
+                <li>10&ndash;25% contain invalid contact information.</li>
+                <li>Many customers are unreachable.</li>
+              </ul>
+            </div>
+            <div>
+              <p className="q-name q-name-w">Whisp Drive</p>
+              <ul className="q-list q-list-ok">
+                <li>Every lead is a real person.</li>
+                <li>Validated phone number.</li>
+                <li>Specific in-stock vehicle.</li>
+              </ul>
             </div>
           </div>
+          <div className="q-stat">
+            <p className="q-stat-lead">Those leads also deliver</p>
+            <p className="q-stat-n">20% higher</p>
+            <p className="q-stat-l">
+              Average contact &amp; engagement rates.<sup>3</sup>
+            </p>
+          </div>
+          <p className="q-close">More conversions. Better leads. Higher engagement.</p>
         </div>
       </section>
 
-      {/* 6. Make it personal */}
-      <section className="ph wh-calc">
-        <div className="wrap">
-          <h2 className="wh-tool-h">Run your own numbers.</h2>
-          <WhispCalc />
-        </div>
-      </section>
-
-      {/* 7. Show the engagement advantage */}
+      {/* 6. The modern-day phone up */}
       <section className="ph wh-eng">
         <div className="wrap">
           <div className="wh-stat wh-phoneup">
@@ -214,13 +230,21 @@ export default function WhispPage() {
               <p className="wh-stat-l">
                 Reported contact &amp; engagement<sup>3</sup>
               </p>
-              <p className="wh-stat-d">When customers are contacted within 10 minutes.</p>
+              <p className="wh-stat-d">With timely follow-up, within 10 minutes.</p>
             </div>
             <div className="wh-stat-t">
               <h2 className="wh-phoneup-h">The modern-day phone up.</h2>
               <p>The dealership can be responding before the customer even puts their phone back in their pocket.</p>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* 7. Calculator */}
+      <section className="ph wh-calc">
+        <div className="wrap">
+          <h2 className="wh-tool-h">How many leads are you almost getting?</h2>
+          <WhispCalc />
         </div>
       </section>
 
@@ -232,7 +256,10 @@ export default function WhispPage() {
             <span className="end-acc">Whisp Drive gets more of them to you.</span>
           </p>
           <div className="wh-close">
-            <h2 className="wh-close-h">Before you buy more traffic, convert more of it.</h2>
+            <div>
+              <h2 className="wh-close-h">Before you buy more traffic, convert more of it.</h2>
+              <p>Same website. Same traffic. More opportunities.</p>
+            </div>
             <a href={MAIL} className="btn btn-primary btn-lg">
               Let&rsquo;s talk conversion
             </a>
