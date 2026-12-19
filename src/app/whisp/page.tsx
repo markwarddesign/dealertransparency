@@ -29,7 +29,7 @@ export default function WhispPage() {
                 <small>Capture · partner</small>
               </p>
               <h1 className="ph-title wh-title">
-                Do we make customers fill out a form when they walk onto our lot before we answer their questions?{' '}
+                Do we make customers fill out a form on the lot before answering their questions?{' '}
                 <span>Then why do we do it on our website?</span>
               </h1>
             </div>
