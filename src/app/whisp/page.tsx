@@ -8,7 +8,7 @@ import WhispCalc from '../components/site/WhispCalc';
 export const metadata: Metadata = {
   title: 'Whisp Drive — Would you make a customer fill out a form? | Website conversion for dealerships',
   description:
-    'Only 5% of shoppers who reach a form complete it. Whisp Drive converts more of the traffic you already buy: two taps, no forms, zero typing, and the lead goes straight into your CRM.',
+    'Your shoppers found the vehicle and clicked to engage. Only 5% finish a form. Whisp Drive converts more of the intent you already pay for: two taps, no forms, zero typing, straight into your CRM.',
 };
 
 const MAIL = 'mailto:ward.matt@me.com?subject=Let%E2%80%99s%20talk%20conversion%20(Whisp%20Drive)';
@@ -18,6 +18,7 @@ export default function WhispPage() {
     <>
       <Reveal />
 
+      {/* 1. Challenge their thinking */}
       <section className="ph wh">
         <div className="wrap">
           <div className="wh-top">
@@ -31,60 +32,57 @@ export default function WhispPage() {
                 Would you make a customer fill out a form before answering their questions on your lot?{' '}
                 <span>Then why make them do it on your website?</span>
               </h1>
-              <p className="wh-friction">Same customer. Same intent. More friction.</p>
             </div>
-            <div className="wh-copy wh-rate">
-              <p className="wh-rate-n">5%</p>
-              <p className="wh-rate-l">
-                Of shoppers who reach a form complete it<sup>1</sup>
-              </p>
-              <h2 className="wh-copy-h">Are you okay with that?</h2>
-              <p>Your VDP shopper has already picked a vehicle and wants to talk. Are you selling enough to justify your advertising spend?</p>
-            </div>
+            <p className="wh-fric">
+              <span>Same customer.</span>
+              <span>Same intent.</span>
+              <span className="wh-fric-x">More friction.</span>
+            </p>
           </div>
         </div>
       </section>
 
+      {/* 2. Expose the problem */}
       <section className="ph wh-fun">
         <div className="wrap">
           <div className="fun-grid">
             <h2 className="fun-h">
-              <span>You paid for the traffic.</span>
-              <span>The shopper showed interest.</span>
+              <span>They found the vehicle.</span>
+              <span>They clicked to engage.</span>
               <span className="fun-h-acc">Why lose them now?</span>
             </h2>
-            <figure className="fun" data-reveal aria-label="Test-drive form funnel: 100% reached the form, 11% started it, 5% completed it">
+            <figure className="fun" data-reveal aria-label="Test-drive form research: 100% reached the form, 11% started filling it out, 5% completed it, 95% never converted through the form">
               <ul className="fun-bars">
                 <li style={{ '--w': '100%' } as React.CSSProperties}>
-                  <b>100%</b> Reached the form
+                  <b>100%</b> reached the form
                 </li>
                 <li style={{ '--w': '11%' } as React.CSSProperties}>
-                  <b>11%</b> Started the form
+                  <b>11%</b> started filling it out
                 </li>
                 <li style={{ '--w': '5%' } as React.CSSProperties}>
-                  <b>5%</b> Completed the form
+                  <b>5%</b> completed it
                 </li>
               </ul>
               <figcaption className="fun-loss">
                 <span className="fun-loss-n">95%</span>
                 <span className="fun-loss-l">
-                  Never became a lead.<sup>1</sup>
+                  Never converted through the form.<sup>1</sup>
                 </span>
               </figcaption>
             </figure>
           </div>
-          <div className="fun-q">
-            <p className="fun-q-h">What if converting was as simple as two taps?</p>
-            <p>Same traffic. Same intent. Less friction. More opportunities.</p>
-          </div>
+          <p className="fun-support">
+            Across the whole website, form fills convert just 1&ndash;2% of visits.<sup>2</sup>
+          </p>
         </div>
       </section>
 
+      {/* 3. Introduce a better way */}
       <section className="ph wh-tool">
         <div className="wrap">
-          <h2 className="wh-tool-h">Before you buy more traffic, convert more of it.</h2>
+          <h2 className="wh-tool-h">What if converting was as simple as two taps?</h2>
           <div className="wh-tool-sub">
-            <p>Whisp Drive. The ultimate website conversion tool.</p>
+            <p>Whisp Drive. A conversion tool, not a texting platform.</p>
             <p className="wh-kick">Two taps. No forms. Zero typing.</p>
           </div>
           <figure className="wf" aria-label="How Whisp Drive works: the shopper taps Tap for Text, a message preloads, and the lead is delivered to your CRM">
@@ -137,40 +135,15 @@ export default function WhispPage() {
             </ol>
             <figcaption className="hp-cap">Illustration only.</figcaption>
           </figure>
-
-          <div className="wh-stat wh-phoneup">
-            <div>
-              <p className="wh-stat-n">80–90%</p>
-              <p className="wh-stat-l">
-                Contact &amp; engagement rate<sup>2</sup>
-              </p>
-              <p className="wh-stat-d">With timely salesperson follow-up.</p>
-            </div>
-            <div className="wh-stat-t">
-              <h3 className="wh-phoneup-h">The modern-day phone up.</h3>
-              <p>
-                Your salesperson can reach out before the customer even puts their phone back in their pocket. Their
-                interest is still fresh.
-              </p>
-            </div>
-          </div>
         </div>
       </section>
 
-      <section className="ph wh-vin">
+      {/* 4. Quantify the opportunity */}
+      <section className="ph wh-vs">
         <div className="wrap">
-          <div className="vin-top">
-            <h2 className="wh-tool-h">
-              Investing in VIN-specific marketing? <span>Don&rsquo;t let friction kill your ROI.</span>
-            </h2>
-            <p>
-              You&rsquo;re paying thousands a month to drive high-intent, in-market shoppers to your VDPs, only to have 5%
-              complete a form.<sup>1</sup>
-            </p>
-          </div>
-
-          <figure className="vs" aria-label="100 shoppers with the same intent: a traditional form produces 5 leads, Whisp Drive produces 30 or more">
-            <p className="vs-h">100 shoppers. Same intent.</p>
+          <h2 className="vs-title">How many leads are you almost getting?</h2>
+          <figure className="vs" aria-label="100 CTA clicks: a traditional form produces 5 leads, Whisp Drive produces 30 or more">
+            <p className="vs-h">100 CTA clicks. Same intent.</p>
             <div className="vs-cols">
               <div className="vs-col">
                 <p className="vs-name">Traditional form</p>
@@ -179,7 +152,7 @@ export default function WhispPage() {
                 </div>
                 <p className="vs-n">5 leads</p>
                 <p className="vs-r">
-                  5% conversion<sup>1</sup>
+                  5% completion<sup>1</sup>
                 </p>
               </div>
               <div className="vs-col vs-col-w">
@@ -189,33 +162,75 @@ export default function WhispPage() {
                 </div>
                 <p className="vs-n">30+ leads</p>
                 <p className="vs-r">
-                  30%+ conversion<sup>2</sup>
+                  30%+ reported conversion<sup>3</sup>
                 </p>
               </div>
             </div>
           </figure>
-
           <div className="vin-end">
             <p className="vin-6x">6&times; the conversion potential.</p>
             <p>
-              Some Whisp Drive dealerships report conversion rates as high as <b>60%</b>.<sup>2</sup>
+              Some dealerships report conversion as high as <b>60%</b>.<sup>3</sup>
             </p>
-            <p className="vin-kick">Two taps. No forms. More leads.</p>
-            <p className="vin-kick vin-kick-acc">Same traffic. Same investment. Better returns.</p>
+            <p className="vin-kick vin-kick-acc">Same traffic. Same intent. Less friction. More leads.</p>
           </div>
         </div>
       </section>
 
+      {/* 5. Connect it to their marketing investment */}
+      <section className="ph wh-vin">
+        <div className="wrap">
+          <div className="vin-top">
+            <h2 className="wh-tool-h">
+              Investing in VIN&#8209;specific marketing? <span>Don&rsquo;t let friction kill your ROI.</span>
+            </h2>
+            <div>
+              <p>
+                You&rsquo;re already paying to deliver high-intent, in-market shoppers directly to your VDPs. Convert more
+                of the traffic you&rsquo;re already paying for.
+              </p>
+              <p className="vin-line">Same traffic. Same investment. Better returns.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 6. Make it personal */}
       <section className="ph wh-calc">
         <div className="wrap">
-          <h2 className="wh-tool-h">How many VDP shoppers are you losing?</h2>
+          <h2 className="wh-tool-h">Run your own numbers.</h2>
           <WhispCalc />
+        </div>
+      </section>
 
-          <div className="wh-close">
+      {/* 7. Show the engagement advantage */}
+      <section className="ph wh-eng">
+        <div className="wrap">
+          <div className="wh-stat wh-phoneup">
             <div>
-              <p className="wh-close-h">Whisp Drive converts. Your salespeople engage.</p>
-              <p>Same website. Same traffic. More opportunities.</p>
+              <p className="wh-stat-n">80&ndash;90%</p>
+              <p className="wh-stat-l">
+                Reported contact &amp; engagement<sup>3</sup>
+              </p>
+              <p className="wh-stat-d">When customers are contacted within 10 minutes.</p>
             </div>
+            <div className="wh-stat-t">
+              <h2 className="wh-phoneup-h">The modern-day phone up.</h2>
+              <p>The dealership can be responding before the customer even puts their phone back in their pocket.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 8. Close */}
+      <section className="ph wh-end">
+        <div className="wrap">
+          <p className="end-lead">
+            <span>Your marketing gets shoppers to the vehicle.</span>
+            <span className="end-acc">Whisp Drive gets more of them to you.</span>
+          </p>
+          <div className="wh-close">
+            <h2 className="wh-close-h">Before you buy more traffic, convert more of it.</h2>
             <a href={MAIL} className="btn btn-primary btn-lg">
               Let&rsquo;s talk conversion
             </a>
@@ -224,17 +239,21 @@ export default function WhispPage() {
           <ol className="wh-notes">
             <li>
               Exatom Automotive Industry Analytics, &ldquo;UK test-drive form benchmark 2026,&rdquo; published July 9,
-              2026. Behavioral data from live test-drive forms of more than 10 European automotive brands, Q1 2026.
+              2026. Behavioral data from live test-drive request forms of more than 10 European automotive brands, Q1 2026.
+              Measures test-drive forms, not U.S. dealership VDPs.
             </li>
             <li>
-              Reported Whisp Drive dealership performance with timely salesperson follow-up; some dealerships report 50&ndash;60%
-              conversion. Individual results vary. The 100-shopper comparison and the calculator set two separate data sets side
-              by side and are illustrative.
+              Glenn Pasch, PCG Digital, interviewed in <cite>Canadian Auto Dealer</cite>, &ldquo;Engagement beats reach
+              in digital marketing&rsquo;s next act,&rdquo; March 6, 2026.
+            </li>
+            <li>
+              Reported Whisp Drive dealership performance. Individual results vary. Comparisons with the form research are
+              illustrative and use separate data sets.
             </li>
           </ol>
           <p className="wh-tm">
-            Whisp<sup>®</sup> is a registered trademark of TapText, LLC. Matt Ward, founder of Dealer Transparency, is a Whisp Drive partner. Call{' '}
-            <a href="tel:425-985-8227">425-985-8227</a>.
+            Whisp<sup>®</sup> is a registered trademark of TapText, LLC. Matt Ward, founder of Dealer Transparency, is a
+            Whisp Drive partner. Call <a href="tel:425-985-8227">425-985-8227</a>.
           </p>
         </div>
       </section>

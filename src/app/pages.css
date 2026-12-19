@@ -608,3 +608,19 @@ sup { font-size: 0.7em; line-height: 0; }
 .calc-loss p { margin: 0; }
 .calc-out .calc-loss .calc-loss-n { font-family: var(--font-display); font-weight: 800; font-size: clamp(3rem, 6vw, 4.5rem); line-height: 0.9; color: var(--color-loss, #f87171); font-variant-numeric: tabular-nums; }
 .calc-loss-l { max-width: 36ch; font-family: var(--font-display); font-weight: 700; font-size: 1.25rem; line-height: 1.15; text-transform: uppercase; color: var(--color-on-night); text-wrap: pretty; }
+
+/* Whisp: story-order pass */
+.wh-fric { margin: 0; display: grid; gap: var(--space-1); align-self: end; padding-left: var(--space-8); border-left: 1px solid var(--color-rule-night-2); font-family: var(--font-display); font-weight: 800; font-size: clamp(1.75rem, 3.2vw, 2.75rem); line-height: 1; text-transform: uppercase; color: var(--color-on-night); }
+.wh-fric-x { color: var(--color-loss, #f87171); }
+@media (max-width: 999px) { .wh-fric { padding-left: 0; padding-top: var(--space-6); border-left: 0; border-top: 1px solid var(--color-rule-night-2); } }
+.fun-support { margin: var(--space-10) 0 0; padding-top: var(--space-5); border-top: 1px solid var(--color-rule-night); font-size: var(--text-sm); color: var(--color-on-night-faint); }
+.wh-vs, .wh-eng, .wh-end { border-top: 1px solid var(--color-rule-night); }
+.vs-title { margin: 0; text-align: center; font-family: var(--font-display); font-weight: 800; font-size: clamp(2.5rem, 6vw, 5rem); line-height: 0.95; text-transform: uppercase; color: var(--color-on-night); text-wrap: balance; }
+.wh-vs .vs { margin-top: var(--space-10); }
+.vin-top > div > p { margin: 0; max-width: 52ch; font-size: 1.125rem; line-height: 1.55; color: var(--color-on-night-muted); text-wrap: pretty; }
+.vin-top .vin-line { margin-top: var(--space-5); font-family: var(--font-display); font-weight: 700; font-size: clamp(1.125rem, 2vw, 1.5rem); text-transform: uppercase; letter-spacing: 0.02em; color: var(--color-accent); }
+.wh-eng .wh-phoneup { margin-top: 0; }
+.end-lead { margin: 0; display: grid; gap: var(--space-2); font-family: var(--font-display); font-weight: 800; font-size: clamp(2rem, 4.4vw, 3.75rem); line-height: 1; text-transform: uppercase; color: var(--color-on-night); text-wrap: balance; }
+.end-acc { color: var(--color-accent); }
+.wh-end .wh-close { margin-top: var(--space-10); }
+.wh-close h2.wh-close-h { margin: 0; }
