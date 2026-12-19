@@ -2,9 +2,12 @@ import Link from 'next/link';
 import Wordmark from './Wordmark';
 
 const links = [
-  { href: '/#solutions', label: 'Solutions' },
+  { href: '/whisp', label: 'Whisp' },
   { href: '/radar', label: 'RADAR' },
-  { href: '/#results', label: 'Results' },
+  { href: '/bos', label: 'BOS' },
+  { href: '/pace', label: 'PACE' },
+  { href: '/miles', label: 'MILES' },
+  { href: '/consulting', label: '4WARD' },
   { href: 'mailto:ward.matt@me.com', label: 'Contact' },
 ];
 
@@ -12,14 +15,14 @@ export default function Footer() {
   return (
     <footer
       style={{
-        borderTop: 'var(--rule)',
-        background: 'var(--color-paper)',
-        color: 'var(--color-ink-2)',
+        borderTop: '1px solid #2a3038',
+        background: '#0d0f12',
+        color: 'var(--color-on-night-muted)',
       }}
     >
       <div
         style={{
-          maxWidth: '1200px',
+          maxWidth: '1240px',
           margin: '0 auto',
           padding: 'var(--space-16) var(--space-6) var(--space-10)',
           display: 'grid',
@@ -36,31 +39,17 @@ export default function Footer() {
           className="footer-grid"
         >
           <div style={{ display: 'grid', gap: 'var(--space-4)' }}>
-            <Link href="/" aria-label="Dealer Transparency home" style={{ color: 'var(--color-ink)' }}>
+            <Link href="/" aria-label="Dealer Transparency home" style={{ color: 'var(--color-on-night)' }}>
               <Wordmark size={26} />
             </Link>
-            <span
-              className="mono-label"
-              style={{ color: 'var(--color-muted-2)', letterSpacing: '0.14em' }}
-            >
-              Revenue Performance Management
-            </span>
-            <p style={{ fontSize: 'var(--text-sm)', color: 'var(--color-muted)', maxWidth: '38ch', margin: 0, lineHeight: 1.55 }}>
-              Blending three decades of dealership experience with intelligent automation. Built for dealer groups who refuse to leave revenue on the table.
+            <p style={{ fontSize: 'var(--text-sm)', color: 'var(--color-on-night-muted)', maxWidth: '40ch', margin: 0, lineHeight: 1.55 }}>
+              Every stage. Every opportunity. Built from real dealership experience. 425-985-8227
             </p>
           </div>
 
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--space-6)', alignItems: 'center' }}>
             {links.map((l) => (
-              <Link
-                key={l.href}
-                href={l.href}
-                style={{
-                  color: 'var(--color-ink-2)',
-                  fontSize: 'var(--text-sm)',
-                  textDecoration: 'none',
-                }}
-              >
+              <Link key={l.href} href={l.href} className="nav-link">
                 {l.label}
               </Link>
             ))}
@@ -75,17 +64,17 @@ export default function Footer() {
             alignItems: 'center',
             flexWrap: 'wrap',
             gap: 'var(--space-4)',
-            borderTop: 'var(--rule)',
+            borderTop: '1px solid #2a3038',
             paddingTop: 'var(--space-6)',
           }}
         >
-          <p style={{ fontSize: 'var(--text-xs)', color: 'var(--color-muted)', margin: 0 }}>
+          <p style={{ fontSize: 'var(--text-xs)', color: 'var(--color-on-night-faint)', margin: 0 }}>
             © {new Date().getFullYear()} Dealer Transparency. All rights reserved.
           </p>
           <img
             src="/patent-pending.svg"
             alt="Patent pending"
-            style={{ height: '64px', width: 'auto', opacity: 0.75 }}
+            style={{ height: '64px', width: 'auto', opacity: 0.7 }}
           />
         </div>
       </div>

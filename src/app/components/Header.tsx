@@ -5,10 +5,15 @@ import Link from 'next/link';
 import Wordmark from './Wordmark';
 
 const links = [
-  { href: '/#solutions', label: 'Solutions' },
+  { href: '/whisp', label: 'Whisp' },
   { href: '/radar', label: 'RADAR' },
-  { href: '/#results', label: 'Results' },
+  { href: '/bos', label: 'BOS' },
+  { href: '/pace', label: 'PACE' },
+  { href: '/miles', label: 'MILES' },
+  { href: '/consulting', label: '4WARD' },
 ];
+
+const TALK = 'mailto:ward.matt@me.com?subject=Let%E2%80%99s%20talk%20strategy';
 
 export default function Header() {
   const [open, setOpen] = useState(false);
@@ -20,14 +25,14 @@ export default function Header() {
         position: 'sticky',
         top: 0,
         zIndex: 50,
-        background: 'var(--color-paper)',
-        borderBottom: 'var(--rule)',
-        backdropFilter: 'saturate(180%) blur(8px)',
+        background: 'var(--color-night)',
+        color: 'var(--color-on-night)',
+        borderBottom: '1px solid #2a3038',
       }}
     >
       <nav
         style={{
-          maxWidth: '1200px',
+          maxWidth: '1240px',
           margin: '0 auto',
           padding: '0 var(--space-6)',
           height: 'var(--nav-h)',
@@ -40,7 +45,7 @@ export default function Header() {
           href="/"
           onClick={close}
           aria-label="Dealer Transparency home"
-          style={{ display: 'inline-flex', alignItems: 'center', color: 'var(--color-ink)' }}
+          style={{ display: 'inline-flex', alignItems: 'center', color: 'var(--color-on-night)' }}
         >
           <Wordmark size={20} />
         </Link>
@@ -51,21 +56,16 @@ export default function Header() {
             <Link
               key={l.href}
               href={l.href}
-              style={{
-                color: 'var(--color-ink-2)',
-                fontSize: 'var(--text-sm)',
-                fontWeight: 500,
-                textDecoration: 'none',
-              }}
+              className="nav-link"
             >
               {l.label}
             </Link>
           ))}
           <a
-            href="mailto:ward.matt@me.com?subject=Dealer%20Transparency%20-%20Health%20Report"
+            href={TALK}
             className="btn btn-primary"
           >
-            Request a Health Report
+            Let&rsquo;s talk
           </a>
         </div>
 
@@ -78,7 +78,7 @@ export default function Header() {
           style={{
             background: 'transparent',
             border: 'none',
-            color: 'var(--color-ink)',
+            color: 'var(--color-on-night)',
             padding: 'var(--space-2)',
             cursor: 'pointer',
           }}
@@ -98,11 +98,11 @@ export default function Header() {
         <div
           className="md:hidden"
           style={{
-            borderTop: 'var(--rule)',
+            borderTop: '1px solid #2a3038',
             padding: 'var(--space-4) var(--space-6) var(--space-6)',
             display: 'grid',
             gap: 'var(--space-3)',
-            background: 'var(--color-paper)',
+            background: 'var(--color-night)',
           }}
         >
           {links.map((l) => (
@@ -110,24 +110,18 @@ export default function Header() {
               key={l.href}
               href={l.href}
               onClick={close}
-              style={{
-                color: 'var(--color-ink)',
-                fontSize: 'var(--text-body)',
-                fontWeight: 500,
-                textDecoration: 'none',
-                padding: 'var(--space-2) 0',
-              }}
+              className="nav-link nav-link-lg"
             >
               {l.label}
             </Link>
           ))}
           <a
-            href="mailto:ward.matt@me.com?subject=Dealer%20Transparency%20-%20Health%20Report"
+            href={TALK}
             className="btn btn-primary"
             onClick={close}
             style={{ justifyContent: 'center', marginTop: 'var(--space-2)' }}
           >
-            Request a Health Report
+            Let&rsquo;s talk
           </a>
         </div>
       )}

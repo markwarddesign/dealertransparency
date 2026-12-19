@@ -1,29 +1,42 @@
-/* Hallmark · system: design.md · macrostructure-rotation: per-route
- * genre: modern-minimal · theme: custom navy+emerald
- * paper #fafbfc · ink #0e2640 · accent #10B981 · fonts: Inter + IBM Plex Mono
+/* Dealer Transparency · instrument-cluster system
+ * dash #121417 · sheet #f5f7f8 · needle teal #2dd4bf · caution amber #f59e0b
+ * fonts: Barlow Condensed (display, legends) + Barlow (body)
  */
 @import "tailwindcss";
 
 :root {
   /* paper / ink */
-  --color-paper: #fafbfc;
+  --color-paper: #f5f7f8;
   --color-paper-2: #ffffff;
-  --color-paper-dark: #0a1d33;
-  --color-ink: #0e2640;
-  --color-ink-2: #1f3a5a;
-  --color-muted: #5b7186;
-  --color-muted-2: #8a9bad;
-  --color-rule: #e5ebf0;
-  --color-rule-dark: #18375a;
+  --color-paper-dark: #121417;
+  --color-ink: #121417;
+  --color-ink-2: #2a3038;
+  --color-muted: #4b5563;
+  --color-muted-2: #64748b;
+  --color-rule: #d9dee4;
+  --color-rule-dark: #2a3038;
 
-  /* accent — emerald */
-  --color-accent: #10B981;
-  --color-accent-deep: #047857;
-  --color-accent-soft: rgba(16, 185, 129, 0.10);
+  /* accent — needle teal (fills on dark); deep teal for text on light */
+  --color-accent: #2dd4bf;
+  --color-accent-deep: #0f766e;
+  --color-accent-soft: rgba(45, 212, 191, 0.12);
+  --color-accent-bright: #5eead4;
+  --color-on-accent: #0b1215;
+
+  /* dark surfaces */
+  --color-night: #121417;
+  --color-night-2: #1a1e23;
+  --color-night-3: #0b0c0e;
+  --color-on-night: #ffffff;
+  --color-on-night-muted: #b4bcc6;
+  --color-on-night-faint: #8a94a1;
+  --color-rule-night: rgba(255, 255, 255, 0.10);
+  --color-rule-night-2: rgba(255, 255, 255, 0.18);
+  --color-warn: #f59e0b;
 
   /* fonts */
-  --font-display: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-body: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-barlow-condensed), "Arial Narrow", sans-serif;
+  --font-body: var(--font-barlow), ui-sans-serif, sans-serif;
   --font-mono: var(--font-plex-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
 
   /* type scale (clamp = fluid between mobile / desktop) */
@@ -105,7 +118,7 @@ body {
   font-family: var(--font-body);
   font-size: var(--text-body);
   line-height: 1.6;
-  font-feature-settings: "ss01", "cv01";
+  font-variant-numeric: tabular-nums;
 }
 
 /* focus ring — instant, no animation */
@@ -118,8 +131,22 @@ body {
 /* selection */
 ::selection {
   background: var(--color-accent);
-  color: #fff;
+  color: var(--color-on-accent);
 }
+
+/* site nav (dark dash bar) */
+.nav-link {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.0625rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-on-night-muted);
+  text-decoration: none;
+}
+.nav-link:hover { color: var(--color-on-night); }
+.nav-link-lg { font-size: 1.25rem; padding: var(--space-2) 0; }
+header :focus-visible, footer :focus-visible { outline-color: var(--color-accent-bright); }
 
 /* utility: hairline */
 .rule-t { border-top: var(--rule); }
@@ -145,7 +172,7 @@ body {
   font-size: var(--text-sm);
   font-weight: 600;
   letter-spacing: -0.005em;
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-sm);
   border: 1px solid transparent;
   text-decoration: none;
   transition: background-color var(--dur-fast) var(--ease-out),
@@ -156,9 +183,9 @@ body {
 
 .btn-primary {
   background: var(--color-accent);
-  color: #fff;
+  color: var(--color-on-accent);
 }
-.btn-primary:hover { background: var(--color-accent-deep); }
+.btn-primary:hover { background: var(--color-accent-bright); }
 
 .btn-ink {
   background: var(--color-ink);

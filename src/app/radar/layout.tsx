@@ -1,14 +1,11 @@
-import type { Metadata } from "next";
+import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'RADAR – Behavioral Engagement Layer',
-  description: 'RADAR is a behavioral engagement layer inside the CRM that keeps working opportunities long after humans and AI stop.',
+  title: 'RADAR — Long-cycle follow-up inside your CRM | Dealer Transparency',
+  description:
+    'RADAR is rules-based follow-up inside your CRM that keeps working cold and lost leads long after salespeople, AI tools and CRM rules stop.',
 };
 
-export default function RadarLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function RadarLayout({ children }: { children: React.ReactNode }) {
   return <>{children}</>;
 }

@@ -1,13 +1,21 @@
 import type { Metadata } from "next";
 import Script from "next/script";
-import { Inter, IBM_Plex_Mono } from "next/font/google";
+import { Barlow, Barlow_Condensed, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 
-const inter = Inter({
+const barlow = Barlow({
   subsets: ["latin"],
-  variable: "--font-inter",
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-barlow",
+  display: "swap",
+});
+
+const barlowCondensed = Barlow_Condensed({
+  subsets: ["latin"],
+  weight: ["500", "600", "700", "800"],
+  variable: "--font-barlow-condensed",
   display: "swap",
 });
 
@@ -19,16 +27,16 @@ const plexMono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Dealer Transparency — Revenue Performance Management for Dealerships",
+  title: "Dealer Transparency — Every stage. Every opportunity.",
   description:
-    "A suite of tools — RADAR, PACE, and MILES — that recover abandoned revenue, source inventory, and bring transparency to every deal.",
+    "Purpose-built solutions to help dealerships capture more opportunities, strengthen customer engagement, acquire inventory, protect profitability and elevate their people.",
 };
 
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${plexMono.variable}`}>
+    <html lang="en" className={`${barlow.variable} ${barlowCondensed.variable} ${plexMono.variable}`}>
       <body>
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-S69TX28RLT"
