@@ -58,12 +58,12 @@ export default function WhispCalc() {
             <b>{range(taps * 0.3, taps * 0.4)}</b>
             <strong>Potential Whisp Drive leads</strong>
             <span>
-              30–40% of {fmt(taps)} taps<sup>2</sup>
+              30–40% of {fmt(taps)} taps<sup>3</sup>
             </span>
           </li>
         </ol>
         <p className="calc-note">
-          Modeled at 50% adoption and 30–40% click-to-lead conversion.<sup>2</sup> Other channels remain available;
+          Modeled at 50% adoption and 30–40% click-to-lead conversion.<sup>3</sup> Other channels remain available;
           these are not necessarily incremental leads.
         </p>
       </div>

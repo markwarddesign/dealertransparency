@@ -33,6 +33,7 @@
   --color-rule-night: rgba(255, 255, 255, 0.10);
   --color-rule-night-2: rgba(255, 255, 255, 0.18);
   --color-warn: #f59e0b;
+  --color-loss: #f87171;
 
   /* fonts */
   --font-display: var(--font-barlow-condensed), "Arial Narrow", sans-serif;
