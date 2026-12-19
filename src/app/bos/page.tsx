@@ -78,7 +78,7 @@ export default function BosPage() {
               </a>
             </div>
           </div>
-          <figure className="hp" style={{ margin: 0 }}>
+          <figure className="hp" data-reveal style={{ margin: 0 }}>
             <div className="hp-head">
               <p className="hp-title">Dealer Health Report</p>
               <span className="hp-tag">Example reading</span>

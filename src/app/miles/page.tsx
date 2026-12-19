@@ -106,7 +106,7 @@ export default function MilesPage() {
               No credit card · month-to-month · cancel any time
             </p>
           </div>
-          <figure className="hp" style={{ margin: 0 }}>
+          <figure className="hp" data-reveal style={{ margin: 0 }}>
             <div className="hp-head">
               <p className="hp-title">Your offer</p>
               <span className="hp-tag">Example offer sheet</span>

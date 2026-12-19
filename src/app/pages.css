@@ -826,3 +826,74 @@ input.calc-val:focus-visible { outline: 2px solid var(--color-accent-bright); ou
   .wf-screen, .wf-crm { transition: none; }
   .wf-step:hover .wf-screen, .wf-step:hover .wf-crm { transform: none; }
 }
+
+/* ── Site motion ─────────────────────────────────────────────
+   Same language as the Whisp page: content is visible by default,
+   each block plays once when it scrolls into view. Lists step in as
+   lists; each hero panel gets one short sequence of its own. */
+
+@keyframes site-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes site-pop { 0% { transform: scale(0.4); } 60% { transform: scale(1.35); } 100% { transform: none; } }
+@keyframes site-ring { from { box-shadow: 0 0 0 0 rgba(45, 212, 191, 0.45); } to { box-shadow: 0 0 0 12px rgba(45, 212, 191, 0); } }
+@keyframes site-ring-warn { from { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.45); } to { box-shadow: 0 0 0 9px rgba(245, 158, 11, 0); } }
+@keyframes site-grow { from { transform: scaleY(0); } to { transform: none; } }
+
+/* Lists step in, one item after another (capped at 8 steps). */
+.reveal-ready :where(
+  .journey[data-reveal], .xcheck[data-reveal], .stages[data-reveal], .principles[data-reveal],
+  [data-reveal] .qlist, [data-reveal] .ticks, .report-list[data-reveal] ul, [data-reveal] .readouts,
+  .hp[data-reveal] .snap, .hp[data-reveal] .pflow, .hp[data-reveal] .offer, .hp[data-reveal] .hp-foot
+) > * {
+  animation: site-in 520ms var(--ease-quint) calc(var(--d0, 150ms) + var(--k, 0) * var(--dk, 90ms)) both paused;
+}
+.reveal-ready :is(.journey, .xcheck, .stages, .principles, .qlist, .ticks, .report-list ul, .readouts, .snap, .pflow, .offer, .hp-foot) > :nth-child(2) { --k: 1; }
+.reveal-ready :is(.journey, .xcheck, .stages, .principles, .qlist, .ticks, .report-list ul, .readouts, .snap, .pflow, .offer, .hp-foot) > :nth-child(3) { --k: 2; }
+.reveal-ready :is(.journey, .xcheck, .stages, .principles, .qlist, .ticks, .report-list ul, .readouts, .snap, .pflow, .offer, .hp-foot) > :nth-child(4) { --k: 3; }
+.reveal-ready :is(.journey, .xcheck, .stages, .principles, .qlist, .ticks, .report-list ul, .readouts, .snap, .pflow, .offer, .hp-foot) > :nth-child(5) { --k: 4; }
+.reveal-ready :is(.journey, .xcheck, .stages, .principles, .qlist, .ticks, .report-list ul, .readouts, .snap, .pflow, .offer, .hp-foot) > :nth-child(6) { --k: 5; }
+.reveal-ready :is(.journey, .xcheck, .stages, .principles, .qlist, .ticks, .report-list ul, .readouts, .snap, .pflow, .offer, .hp-foot) > :nth-child(7) { --k: 6; }
+.reveal-ready :is(.journey, .xcheck, .stages, .principles, .qlist, .ticks, .report-list ul, .readouts, .snap, .pflow, .offer, .hp-foot) > :nth-child(n+8) { --k: 7; }
+.reveal-ready :is(.journey, .xcheck, .stages, .principles, .report-list ul).is-in > *,
+.reveal-ready .is-in :is(.qlist, .ticks, .readouts, .snap, .pflow, .offer, .hp-foot) > *,
+.reveal-ready .report-list.is-in ul > * { animation-play-state: running; }
+
+/* Hero panels: the panel's own story plays after it lands. */
+.hp[data-reveal] { --d0: 350ms; --dk: 140ms; }
+.hp[data-reveal] .hp-foot { --d0: 1300ms; --dk: 160ms; }
+
+/* RADAR: one quiet lead, day by day. The line draws, warnings flash, RADAR picks it up. */
+.reveal-ready .hp[data-reveal] .tl li { animation: site-in 520ms var(--ease-quint) calc(400ms + var(--k, 0) * 300ms) both paused; }
+.reveal-ready .hp[data-reveal] .tl li::before { transform-origin: top; animation: site-grow 300ms var(--ease-quint) calc(650ms + var(--k, 0) * 300ms) both paused; }
+.reveal-ready .hp[data-reveal] .tl .is-stop p::before { animation: site-ring-warn 900ms var(--ease-quint) calc(650ms + var(--k, 0) * 300ms) both paused; }
+.reveal-ready .hp[data-reveal] .tl :is(.is-radar, .is-win) p::before { animation: site-ring 1100ms var(--ease-quint) calc(650ms + var(--k, 0) * 300ms) both paused; }
+.tl li:nth-child(2) { --k: 1; } .tl li:nth-child(3) { --k: 2; } .tl li:nth-child(4) { --k: 3; } .tl li:nth-child(5) { --k: 4; }
+.hp:has(.tl) .hp-foot { --d0: 2000ms; }
+.reveal-ready .hp.is-in .tl li, .reveal-ready .hp.is-in .tl li::before, .reveal-ready .hp.is-in .tl p::before { animation-play-state: running; }
+
+/* BOS: the report reads out; numbers land with a small pop. */
+.reveal-ready .hp[data-reveal] .snap b { display: inline-block; transform-origin: right center; animation: site-pop 520ms var(--ease-quint) calc(450ms + var(--k, 0) * 140ms) both paused; }
+.reveal-ready .hp.is-in .snap b { animation-play-state: running; }
+
+/* PACE: each step's number lights as the flow moves along. */
+.reveal-ready .hp[data-reveal] .pflow li > span:first-child { animation: site-ring 1000ms var(--ease-quint) calc(500ms + var(--k, 0) * 140ms) both paused; border-radius: 50%; }
+.reveal-ready .hp.is-in .pflow li > span:first-child { animation-play-state: running; }
+
+/* MILES: both options land, then the recommended one is called out. */
+.reveal-ready .hp[data-reveal] .opt.is-pick { animation: site-in 520ms var(--ease-quint) 490ms both paused, site-ring 1200ms var(--ease-quint) 1100ms both paused; }
+.reveal-ready .hp.is-in .opt.is-pick { animation-play-state: running, running; }
+
+/* Hover: the surface responds, nothing shifts under the pointer. */
+.journey .j-more::after { display: inline-block; transition: transform 200ms var(--ease-quint); }
+@media (hover: hover) {
+  .journey li > a { transition: background-color 200ms var(--ease-quint); }
+  .journey li:not(.is-people) > a:hover { background-color: rgba(45, 212, 191, 0.07); }
+  .journey li.is-people > a:hover { background-color: rgba(45, 212, 191, 0.1); }
+  .journey a:hover .j-more::after { transform: translateX(4px); }
+  .opt { transition: border-color 200ms var(--ease-quint); }
+  .opt:not(.is-pick):hover { border-color: #3d4550; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-ready [data-reveal] *, .reveal-ready [data-reveal] *::before, .reveal-ready [data-reveal] > * { animation: none !important; }
+  .journey .j-more::after, .journey li > a { transition: none; }
+}

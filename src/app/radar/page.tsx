@@ -92,7 +92,7 @@ export default function RadarPage() {
               </a>
             </div>
           </div>
-          <figure className="hp" style={{ margin: 0 }}>
+          <figure className="hp" data-reveal style={{ margin: 0 }}>
             <div className="hp-head">
               <p className="hp-title">One quiet lead</p>
               <span className="hp-tag">Example</span>
