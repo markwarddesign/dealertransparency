@@ -8,7 +8,7 @@ import WhispCalc from '../components/site/WhispCalc';
 export const metadata: Metadata = {
   title: 'Whisp Drive — Would you make a customer fill out a form? | Website conversion for dealerships',
   description:
-    'At a 1–2% form-fill rate, most website traffic never becomes a lead. Whisp Drive converts more of the traffic you already buy: two taps, no forms, zero typing, and the lead goes straight into your CRM.',
+    'Only 5% of shoppers who reach a form complete it. Whisp Drive converts more of the traffic you already buy: two taps, no forms, zero typing, and the lead goes straight into your CRM.',
 };
 
 const MAIL = 'mailto:ward.matt@me.com?subject=Let%E2%80%99s%20talk%20conversion%20(Whisp%20Drive)';
@@ -34,12 +34,12 @@ export default function WhispPage() {
               <p className="wh-friction">Same customer. Same intent. More friction.</p>
             </div>
             <div className="wh-copy wh-rate">
-              <p className="wh-rate-n">1–2%</p>
+              <p className="wh-rate-n">5%</p>
               <p className="wh-rate-l">
-                Form-fill conversion<sup>1</sup>
+                Of shoppers who reach a form complete it<sup>1</sup>
               </p>
               <h2 className="wh-copy-h">Are you okay with that?</h2>
-              <p>Are you selling enough to justify your advertising spend?</p>
+              <p>Your VDP shopper has already picked a vehicle and wants to talk. Are you selling enough to justify your advertising spend?</p>
             </div>
           </div>
         </div>
@@ -68,7 +68,7 @@ export default function WhispPage() {
               <figcaption className="fun-loss">
                 <span className="fun-loss-n">95%</span>
                 <span className="fun-loss-l">
-                  Never became a lead.<sup>2</sup>
+                  Never became a lead.<sup>1</sup>
                 </span>
               </figcaption>
             </figure>
@@ -142,7 +142,7 @@ export default function WhispPage() {
             <div>
               <p className="wh-stat-n">80–90%</p>
               <p className="wh-stat-l">
-                Contact &amp; engagement rate<sup>3</sup>
+                Contact &amp; engagement rate<sup>2</sup>
               </p>
               <p className="wh-stat-d">With timely salesperson follow-up.</p>
             </div>
@@ -164,8 +164,8 @@ export default function WhispPage() {
               Investing in VIN-specific marketing? <span>Don&rsquo;t let friction kill your ROI.</span>
             </h2>
             <p>
-              Dealers pay $2,500 to $5,000 a month to push high-intent, in-market shoppers to specific VDPs. Then most of
-              those shoppers hit a form.
+              You&rsquo;re paying thousands a month to drive high-intent, in-market shoppers to your VDPs, only to have 5%
+              complete a form.<sup>1</sup>
             </p>
           </div>
 
@@ -179,7 +179,7 @@ export default function WhispPage() {
                 </div>
                 <p className="vs-n">5 leads</p>
                 <p className="vs-r">
-                  5% conversion<sup>2</sup>
+                  5% conversion<sup>1</sup>
                 </p>
               </div>
               <div className="vs-col vs-col-w">
@@ -189,7 +189,7 @@ export default function WhispPage() {
                 </div>
                 <p className="vs-n">30+ leads</p>
                 <p className="vs-r">
-                  30%+ conversion<sup>3</sup>
+                  30%+ conversion<sup>2</sup>
                 </p>
               </div>
             </div>
@@ -198,7 +198,7 @@ export default function WhispPage() {
           <div className="vin-end">
             <p className="vin-6x">6&times; the conversion potential.</p>
             <p>
-              Some Whisp Drive dealerships report conversion rates as high as <b>60%</b>.<sup>3</sup>
+              Some Whisp Drive dealerships report conversion rates as high as <b>60%</b>.<sup>2</sup>
             </p>
             <p className="vin-kick">Two taps. No forms. More leads.</p>
             <p className="vin-kick vin-kick-acc">Same traffic. Same investment. Better returns.</p>
@@ -208,7 +208,7 @@ export default function WhispPage() {
 
       <section className="ph wh-calc">
         <div className="wrap">
-          <h2 className="wh-tool-h">How many leads are you almost getting?</h2>
+          <h2 className="wh-tool-h">How many VDP shoppers are you losing?</h2>
           <WhispCalc />
 
           <div className="wh-close">
@@ -223,17 +223,13 @@ export default function WhispPage() {
 
           <ol className="wh-notes">
             <li>
-              Glenn Pasch, PCG Digital, interviewed in <cite>Canadian Auto Dealer</cite>, &ldquo;Engagement beats reach
-              in digital marketing&rsquo;s next act,&rdquo; March 6, 2026.
-            </li>
-            <li>
               Exatom Automotive Industry Analytics, &ldquo;UK test-drive form benchmark 2026,&rdquo; published July 9,
               2026. Behavioral data from live test-drive forms of more than 10 European automotive brands, Q1 2026.
             </li>
             <li>
               Reported Whisp Drive dealership performance with timely salesperson follow-up; some dealerships report 50&ndash;60%
-              conversion. Individual results vary. The 100-shopper comparison sets two separate data sets side by side and is
-              illustrative. The 50%+ channel choice in the calculator is a modeling assumption.
+              conversion. Individual results vary. The 100-shopper comparison and the calculator set two separate data sets side
+              by side and are illustrative.
             </li>
           </ol>
           <p className="wh-tm">

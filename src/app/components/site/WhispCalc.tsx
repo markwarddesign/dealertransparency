@@ -2,69 +2,121 @@
 
 import { useState } from 'react';
 
-/* Illustrative model from the Whisp page concept:
-   form fills 1–2% of visits; 20% of visits begin to engage;
-   50%+ of those choose Whisp; 30–40% of Whisp taps become leads. */
+/* Illustrative model built on form completions:
+   traditional form converts 5% of shoppers who reach it (Exatom, Q1 2026);
+   Whisp Drive dealerships report 30%+, some as high as 60%. */
+const FORM = 0.05;
+const WHISP = 0.3;
+const WHISP_HIGH = 0.6;
+
 const fmt = (n: number) => Math.round(n).toLocaleString('en-US');
-const range = (lo: number, hi: number) => (fmt(lo) === fmt(hi) ? fmt(lo) : `${fmt(lo)}–${fmt(hi)}`);
+const money = (n: number) =>
+  n.toLocaleString('en-US', {
+    style: 'currency',
+    currency: 'USD',
+    minimumFractionDigits: n < 10 ? 2 : 0,
+    maximumFractionDigits: n < 10 ? 2 : 0,
+  });
+const parse = (s: string, max: number) => Math.min(Math.max(Number(s.replace(/[^\d]/g, '')) || 0, 0), max);
 
 export default function WhispCalc() {
-  const [raw, setRaw] = useState('10,000');
-  const visits = Math.min(Math.max(Number(raw.replace(/[^\d]/g, '')) || 0, 0), 10_000_000);
+  const [rawShoppers, setRawShoppers] = useState('2,000');
+  const [rawSpend, setRawSpend] = useState('$3,500');
+  const shoppers = parse(rawShoppers, 10_000_000);
+  const spend = parse(rawSpend, 10_000_000);
 
-  const engage = visits * 0.2;
-  const taps = engage * 0.5;
+  const formLeads = shoppers * FORM;
+  const lost = shoppers - formLeads;
+  const whispLeads = shoppers * WHISP;
+  const more = whispLeads - formLeads;
+  const cplForm = formLeads >= 1 ? spend / formLeads : 0;
+  const cplWhisp = whispLeads >= 1 ? spend / whispLeads : 0;
+  const showCpl = spend > 0 && formLeads >= 1;
 
   return (
     <div className="calc">
       <div className="calc-in">
-        <label className="calc-label" htmlFor="whisp-traffic">
-          Monthly website traffic
+        <label className="calc-label" htmlFor="whisp-shoppers">
+          Monthly VDP shoppers
         </label>
         <input
-          id="whisp-traffic"
+          id="whisp-shoppers"
           className="calc-input"
           inputMode="numeric"
           autoComplete="off"
-          value={raw}
-          onChange={(e) => setRaw(e.target.value)}
-          onBlur={() => setRaw(fmt(visits))}
-          aria-describedby="whisp-traffic-hint"
+          value={rawShoppers}
+          onChange={(e) => setRawShoppers(e.target.value)}
+          onBlur={() => setRawShoppers(fmt(shoppers))}
+          aria-describedby="whisp-shoppers-hint"
         />
-        <p id="whisp-traffic-hint" className="calc-hint">
-          Visits per month. Type your own number.
+        <p id="whisp-shoppers-hint" className="calc-hint">
+          Shoppers who reach a vehicle detail page.
         </p>
-        <p className="calc-label calc-gap">Form-fill baseline</p>
-        <p className="calc-big">{range(visits * 0.01, visits * 0.02)}</p>
-        <p className="calc-sub">Form leads at 1–2% of all visits</p>
+
+        <label className="calc-label calc-gap" htmlFor="whisp-spend">
+          Monthly VDP marketing spend
+        </label>
+        <input
+          id="whisp-spend"
+          className="calc-input"
+          inputMode="numeric"
+          autoComplete="off"
+          value={rawSpend}
+          onChange={(e) => setRawSpend(e.target.value)}
+          onBlur={() => setRawSpend(money(spend))}
+          aria-describedby="whisp-spend-hint"
+        />
+        <p id="whisp-spend-hint" className="calc-hint">
+          Optional. What you pay to drive shoppers to specific VDPs.
+        </p>
+
+        <p className="calc-label calc-gap">With a traditional form</p>
+        <p className="calc-big">{fmt(formLeads)} leads</p>
+        <p className="calc-sub">
+          5% of shoppers complete the form.<sup>1</sup>
+        </p>
       </div>
 
       <div className="calc-out" aria-live="polite">
-        <p className="calc-label">Illustrative conversion opportunity</p>
+        <p className="calc-label">With Whisp Drive</p>
         <ol className="calc-path">
           <li>
-            <b>{fmt(engage)}</b>
+            <b>{fmt(whispLeads)}+</b>
             <strong>
-              20% begin to engage<sup>1</sup>
+              Leads at 30%+ conversion<sup>2</sup>
             </strong>
-            <span>Of {fmt(visits)} visitors</span>
+            <span>Up to {fmt(shoppers * WHISP_HIGH)} at 60%</span>
           </li>
           <li>
-            <b>{fmt(taps)}+</b>
-            <strong>50%+ choose Whisp Drive</strong>
-            <span>Modeled channel preference</span>
+            <b>+{fmt(more)}</b>
+            <strong>More leads a month</strong>
+            <span>Versus {fmt(formLeads)} from forms</span>
           </li>
           <li className="is-result">
-            <b>{range(taps * 0.3, taps * 0.4)}</b>
-            <strong>Potential Whisp Drive leads</strong>
-            <span>
-              30–40% of {fmt(taps)} taps<sup>3</sup>
-            </span>
+            {showCpl ? (
+              <>
+                <b>{money(cplWhisp)}</b>
+                <strong>Cost per lead</strong>
+                <span>Down from {money(cplForm)} with forms</span>
+              </>
+            ) : (
+              <>
+                <b>6&times;</b>
+                <strong>The conversion potential</strong>
+                <span>Same shoppers. Same spend.</span>
+              </>
+            )}
           </li>
         </ol>
+        <div className="calc-loss">
+          <p className="calc-loss-n">{fmt(lost)}</p>
+          <p className="calc-loss-l">
+            VDP shoppers a month never become a lead.
+          </p>
+        </div>
         <p className="calc-note">
-          Modeled at 50% adoption and 30–40% click-to-lead conversion.<sup>3</sup> Other channels remain available;
-          these are not necessarily incremental leads.
+          Illustrative. Modeled at 5% form completion<sup>1</sup> and 30% Whisp Drive conversion,<sup>2</sup> using
+          separate data sets. Individual results vary.
         </p>
       </div>
     </div>

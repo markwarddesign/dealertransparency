@@ -603,3 +603,8 @@ sup { font-size: 0.7em; line-height: 0; }
 .vin-kick { margin-top: var(--space-6) !important; font-family: var(--font-display); font-weight: 700; font-size: clamp(1.125rem, 2vw, 1.5rem) !important; text-transform: uppercase; letter-spacing: 0.02em; color: var(--color-on-night) !important; }
 .vin-kick + .vin-kick { margin-top: var(--space-2) !important; }
 .vin-kick-acc { color: var(--color-accent) !important; }
+
+.calc-loss { margin-top: var(--space-6); padding-top: var(--space-5); border-top: 1px solid var(--color-rule-night-2); display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2) var(--space-5); }
+.calc-loss p { margin: 0; }
+.calc-out .calc-loss .calc-loss-n { font-family: var(--font-display); font-weight: 800; font-size: clamp(3rem, 6vw, 4.5rem); line-height: 0.9; color: var(--color-loss, #f87171); font-variant-numeric: tabular-nums; }
+.calc-loss-l { max-width: 36ch; font-family: var(--font-display); font-weight: 700; font-size: 1.25rem; line-height: 1.15; text-transform: uppercase; color: var(--color-on-night); text-wrap: pretty; }
