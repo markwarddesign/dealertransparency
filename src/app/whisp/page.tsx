@@ -85,7 +85,7 @@ export default function WhispPage() {
             <p>Whisp Drive. A conversion tool, not a texting platform.</p>
             <p className="wh-kick">Two taps. No forms. Zero typing.</p>
           </div>
-          <figure className="wf" aria-label="How Whisp Drive works: the shopper taps Tap for Text, a message preloads, and the lead is delivered to your CRM">
+          <figure className="wf" data-reveal aria-label="How Whisp Drive works: the shopper taps Tap for Text, a message preloads, and the lead is delivered to your CRM">
             <ol className="wf-steps">
               <li className="wf-step">
                 <div className="wf-screen">
@@ -110,7 +110,11 @@ export default function WhispPage() {
                   </p>
                   <div className="wf-msg">
                     <span>Please confirm this pickup is still available. Just hit send!</span>
-                    <i aria-hidden="true">↑</i>
+                    <i aria-hidden="true">
+                      <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                        <path d="M8 13V3M3.5 7.5 8 3l4.5 4.5" />
+                      </svg>
+                    </i>
                   </div>
                   <p className="wf-note">Auto-filled message. No typing required.</p>
                 </div>
@@ -152,13 +156,13 @@ export default function WhispPage() {
               the traffic you&rsquo;re already paying for.
             </p>
           </div>
-          <figure className="vs" aria-label="100 CTA clicks: a traditional form produces 5 leads, Whisp Drive produces 30 or more">
+          <figure className="vs" data-reveal aria-label="100 CTA clicks: a traditional form produces 5 leads, Whisp Drive produces 30 or more">
             <p className="vs-h">100 CTA clicks. Same intent.</p>
             <div className="vs-cols">
               <div className="vs-col">
                 <p className="vs-name">Traditional form</p>
                 <div className="vs-dots" aria-hidden="true">
-                  {Array.from({ length: 100 }, (_, i) => (<i key={i} className={i < 5 ? 'on' : undefined} />))}
+                  {Array.from({ length: 100 }, (_, i) => (i < 5 ? <i key={i} className="on" style={{ '--i': i } as React.CSSProperties} /> : <i key={i} />))}
                 </div>
                 <p className="vs-n">5 leads</p>
                 <p className="vs-r">
@@ -168,7 +172,7 @@ export default function WhispPage() {
               <div className="vs-col vs-col-w">
                 <p className="vs-name">Whisp Drive</p>
                 <div className="vs-dots" aria-hidden="true">
-                  {Array.from({ length: 100 }, (_, i) => (<i key={i} className={i < 30 ? 'on' : undefined} />))}
+                  {Array.from({ length: 100 }, (_, i) => (i < 30 ? <i key={i} className="on" style={{ '--i': i } as React.CSSProperties} /> : <i key={i} />))}
                 </div>
                 <p className="vs-n">30+ leads</p>
                 <p className="vs-r">
@@ -193,7 +197,7 @@ export default function WhispPage() {
           <h2 className="q-h">
             More leads are just the beginning. <span>It&rsquo;s the quality that makes the difference.</span>
           </h2>
-          <div className="q-cols">
+          <div className="q-cols" data-reveal>
             <div>
               <p className="q-name">Traditional forms</p>
               <ul className="q-list q-list-x">

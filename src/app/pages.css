@@ -354,8 +354,9 @@
   .wf-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-12); align-items: stretch; }
   .wf-step { position: relative; }
   .wf-step:not(:last-child)::after {
-    content: '→'; position: absolute; right: calc(var(--space-12) / -2); top: 42%; transform: translate(50%, -50%);
-    font-size: 2rem; font-weight: 700; color: var(--color-accent);
+    content: ''; position: absolute; right: calc(var(--space-12) / -2); top: 42%; transform: translate(50%, -50%);
+    width: 28px; height: 28px; background: var(--color-accent);
+    -webkit-mask: var(--icon-arrow) center / contain no-repeat; mask: var(--icon-arrow) center / contain no-repeat;
   }
 }
 .wf-step { display: grid; grid-template-rows: 1fr auto; gap: var(--space-4); max-width: 340px; width: 100%; justify-self: center; }
@@ -713,9 +714,9 @@ input.calc-val:focus-visible { outline: 2px solid var(--color-accent-bright); ou
 .q-name-w { color: var(--color-accent); }
 .q-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); }
 .q-list li { position: relative; padding-left: var(--space-8); font-size: 1.125rem; line-height: 1.45; color: var(--color-on-night-muted); }
-.q-list li::before { position: absolute; left: 0; top: 0; width: 1.5rem; text-align: center; font-weight: 800; }
-.q-list-x li::before { content: "\2715"; color: var(--color-loss, #f87171); }
-.q-list-ok li::before { content: "\2713"; color: var(--color-accent); }
+.q-list li::before { content: ""; position: absolute; left: 2px; top: 0.2em; width: 1.05rem; height: 1.05rem; -webkit-mask: var(--q-icon) center / contain no-repeat; mask: var(--q-icon) center / contain no-repeat; }
+.q-list-x li::before { --q-icon: var(--icon-x); background: var(--color-loss, #f87171); }
+.q-list-ok li::before { --q-icon: var(--icon-check); background: var(--color-accent); }
 .q-list-ok li { color: var(--color-on-night); }
 .q-stat { margin-top: var(--space-10); text-align: center; }
 .q-stat p { margin: 0; }
@@ -729,4 +730,99 @@ input.calc-val:focus-visible { outline: 2px solid var(--color-accent-bright); ou
   .q-stat { margin-top: var(--space-6); }
   .q-close { margin-top: var(--space-6); }
   .wh-vs .vin-top { margin-bottom: 0; }
+}
+
+/* Whisp: icons (authored SVG, one stroke weight) */
+:root {
+  --icon-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12h15M13 6l6 6-6 6'/%3E%3C/svg%3E");
+  --icon-x: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E");
+  --icon-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 12.5l5 5L19.5 7'/%3E%3C/svg%3E");
+  --ease-quint: cubic-bezier(0.16, 1, 0.3, 1);
+}
+.wf-msg i svg { display: block; }
+
+/* Whisp: motion. Everything is visible by default; sequences only run once
+   Reveal has marked the page (.reveal-ready) and play when the block enters view. */
+
+/* Focal moment: the two-tap demo plays itself once. */
+.reveal-ready .wf[data-reveal] { transform: none; }
+.reveal-ready .wf .wf-tap { animation: wf-press 700ms var(--ease-quint) 700ms both paused; }
+.reveal-ready .wf .wf-msg { animation: wf-msg 650ms var(--ease-quint) 1350ms both paused; }
+.reveal-ready .wf .wf-msg i { animation: wf-send 600ms var(--ease-quint) 1950ms both paused; }
+.reveal-ready .wf .wf-step-crm .wf-crm-h { animation: wf-row 500ms var(--ease-quint) 2450ms both paused; }
+.reveal-ready .wf .wf-crm li { animation: wf-row 500ms var(--ease-quint) calc(2650ms + var(--r, 0) * 160ms) both paused; }
+.reveal-ready .wf .wf-crm li:nth-child(2) { --r: 1; }
+.reveal-ready .wf .wf-crm li:nth-child(3) { --r: 2; }
+.reveal-ready .wf .wf-step-crm .wf-note { animation: wf-row 500ms var(--ease-quint) 3250ms both paused; }
+.reveal-ready .wf .wf-crm { animation: wf-glow 1200ms var(--ease-quint) 3300ms both paused; }
+.reveal-ready .wf.is-in .wf-tap,
+.reveal-ready .wf.is-in .wf-msg,
+.reveal-ready .wf.is-in .wf-msg i,
+.reveal-ready .wf.is-in .wf-crm-h,
+.reveal-ready .wf.is-in .wf-crm li,
+.reveal-ready .wf.is-in .wf-step-crm .wf-note,
+.reveal-ready .wf.is-in .wf-crm { animation-play-state: running; }
+@media (min-width: 900px) {
+  .reveal-ready .wf .wf-step:not(:last-child)::after { animation: wf-arrow 600ms var(--ease-quint) both paused; }
+  .reveal-ready .wf .wf-step:nth-child(1)::after { animation-delay: 1050ms; }
+  .reveal-ready .wf .wf-step:nth-child(2)::after { animation-delay: 2150ms; }
+  .reveal-ready .wf.is-in .wf-step::after { animation-play-state: running; }
+}
+@keyframes wf-press {
+  0% { transform: none; box-shadow: 0 0 0 0 rgba(45, 212, 191, 0); }
+  25% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(45, 212, 191, 0.55); }
+  100% { transform: none; box-shadow: 0 0 0 14px rgba(45, 212, 191, 0); }
+}
+@keyframes wf-msg {
+  from { opacity: 0; transform: translateY(10px); clip-path: inset(0 100% 0 0 round 18px); }
+  to { opacity: 1; transform: none; clip-path: inset(0 0 0 0 round 18px); }
+}
+@keyframes wf-send {
+  0%, 100% { transform: none; }
+  40% { transform: translateY(-3px) scale(1.12); }
+}
+@keyframes wf-row {
+  from { opacity: 0; transform: translateX(-8px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes wf-glow {
+  from { box-shadow: 0 0 0 0 rgba(45, 212, 191, 0.35); }
+  to { box-shadow: 0 0 0 12px rgba(45, 212, 191, 0); }
+}
+@keyframes wf-arrow {
+  from { opacity: 0; transform: translate(calc(50% - 10px), -50%); }
+  to { opacity: 1; transform: translate(50%, -50%); }
+}
+
+/* Demo screens: hover lifts the screen, never the step. */
+.wf-screen, .wf-crm { transition: transform 220ms var(--ease-quint), box-shadow 220ms var(--ease-quint); }
+@media (hover: hover) {
+  .wf-step:hover .wf-screen { transform: translateY(-4px); box-shadow: 0 0 0 6px #23282f, 0 18px 32px rgba(0, 0, 0, 0.45); }
+  .wf-step:hover .wf-crm { transform: translateY(-4px); }
+}
+
+/* 100 clicks: the leads light up one by one. */
+.reveal-ready .vs[data-reveal] { transform: none; }
+.reveal-ready .vs .vs-dots i.on { animation: vs-dot 380ms var(--ease-quint) both paused; }
+.reveal-ready .vs .vs-col:first-child .vs-dots i.on { animation-delay: calc(500ms + var(--i) * 140ms); }
+.reveal-ready .vs .vs-col-w .vs-dots i.on { animation-delay: calc(500ms + var(--i) * 32ms); }
+.reveal-ready .vs.is-in .vs-dots i.on { animation-play-state: running; }
+@keyframes vs-dot {
+  from { background: rgba(255, 255, 255, 0.14); transform: scale(0.6); }
+  60% { transform: scale(1.25); }
+  to { transform: none; }
+}
+
+/* Lead quality: each list steps in as a list. */
+.reveal-ready .q-cols[data-reveal] { transform: none; }
+.reveal-ready .q-cols li { animation: wf-row 450ms var(--ease-quint) both paused; }
+.reveal-ready .q-cols li:nth-child(1) { animation-delay: 250ms; }
+.reveal-ready .q-cols li:nth-child(2) { animation-delay: 380ms; }
+.reveal-ready .q-cols li:nth-child(3) { animation-delay: 510ms; }
+.reveal-ready .q-cols.is-in li { animation-play-state: running; }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-ready .wf *, .reveal-ready .wf .wf-step::after, .reveal-ready .vs .vs-dots i, .reveal-ready .q-cols li { animation: none !important; }
+  .wf-screen, .wf-crm { transition: none; }
+  .wf-step:hover .wf-screen, .wf-step:hover .wf-crm { transform: none; }
 }
