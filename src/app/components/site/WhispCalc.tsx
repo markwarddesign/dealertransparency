@@ -127,9 +127,26 @@ export default function WhispCalc() {
           Research average is 5%.<sup>1</sup> Slide to yours if you know it.
         </p>
 
+        <div className="calc-live" aria-live="polite" aria-atomic="true">
+          <div>
+            <b>{fmt(formLeads)}</b>
+            <span>Your form</span>
+          </div>
+          <div className="calc-live-w">
+            <b>{fmt(whispLeads)}+</b>
+            <span>Whisp Drive</span>
+          </div>
+          <div>
+            <b>+{fmt(Math.max(0, whispLeads - formLeads))}</b>
+            <span>More leads</span>
+          </div>
+        </div>
+
+        <div className="calc-formres">
         <p className="calc-label calc-gap">With your form</p>
         <p className="calc-big">{fmt(formLeads)} leads</p>
         <p className="calc-sub">At {pct(rate)} completion</p>
+        </div>
       </div>
 
       <div className="calc-out">

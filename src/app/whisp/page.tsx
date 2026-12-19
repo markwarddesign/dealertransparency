@@ -133,7 +133,9 @@ export default function WhispPage() {
                 </p>
               </li>
             </ol>
-            <figcaption className="hp-cap">Illustration only.</figcaption>
+            <figcaption className="hp-cap">
+              <span className="wf-swipe">Swipe through the three steps. </span>Illustration only.
+            </figcaption>
           </figure>
         </div>
       </section>
