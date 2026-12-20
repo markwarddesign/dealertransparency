@@ -45,7 +45,15 @@ export default function Header() {
           href="/"
           onClick={close}
           aria-label="Dealer Transparency home"
-          style={{ display: 'inline-flex', alignItems: 'center', color: 'var(--color-on-night)' }}
+          style={{
+            display: 'inline-flex',
+            alignItems: 'center',
+            alignSelf: 'stretch',
+            minHeight: '44px',
+            paddingRight: 'var(--space-4)',
+            color: 'var(--color-on-night)',
+            cursor: 'pointer',
+          }}
         >
           <Wordmark size={20} />
         </Link>
