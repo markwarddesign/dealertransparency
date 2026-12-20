@@ -597,6 +597,12 @@ sup { font-size: 0.7em; line-height: 0; }
 .vs-n { font-family: var(--font-display); font-weight: 800; font-size: clamp(2.25rem, 5vw, 3.5rem); line-height: 1; text-transform: uppercase; color: var(--color-on-night); }
 .vs-col-w .vs-n { color: var(--color-accent); }
 .vs-r { margin-top: var(--space-2) !important; color: var(--color-on-night-faint); }
+.vs-l { margin-top: var(--space-2) !important; font-weight: 600; color: var(--color-on-night-muted); }
+.vs-col { padding: var(--space-6) var(--space-4); border-radius: 12px; border: 1px solid transparent; }
+.vs-col-w { background: color-mix(in oklab, var(--color-accent) 12%, transparent); border-color: color-mix(in oklab, var(--color-accent) 55%, transparent); }
+.vs-col-w .vs-n { font-size: clamp(3rem, 9vw, 6rem); }
+@media (max-width: 479px) { .vs-cols { gap: var(--space-3); } .vs-col { padding: var(--space-5) var(--space-2); } .vs-l { font-size: 0.875rem; } }
+.vs-col-w .vs-l { color: var(--color-on-night); }
 .vin-end { margin-top: var(--space-10); text-align: center; }
 .vin-end p { margin: 0 auto; max-width: 60ch; color: var(--color-on-night-muted); font-size: 1.125rem; }
 .vin-end b { color: var(--color-on-night); }

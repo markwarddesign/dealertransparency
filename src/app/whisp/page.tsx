@@ -164,20 +164,22 @@ export default function WhispPage() {
                 <div className="vs-dots" aria-hidden="true">
                   {Array.from({ length: 100 }, (_, i) => (i < 5 ? <i key={i} className="on" style={{ '--i': i } as React.CSSProperties} /> : <i key={i} />))}
                 </div>
-                <p className="vs-n">5 leads</p>
-                <p className="vs-r">
-                  5% completion<sup>1</sup>
+                <p className="vs-n">5%</p>
+                <p className="vs-l">
+                  completion<sup>1</sup>
                 </p>
+                <p className="vs-r">5 leads</p>
               </div>
               <div className="vs-col vs-col-w">
                 <p className="vs-name">Whisp Drive</p>
                 <div className="vs-dots" aria-hidden="true">
                   {Array.from({ length: 100 }, (_, i) => (i < 30 ? <i key={i} className="on" style={{ '--i': i } as React.CSSProperties} /> : <i key={i} />))}
                 </div>
-                <p className="vs-n">30+ leads</p>
-                <p className="vs-r">
-                  30%+ reported conversion<sup>3</sup>
+                <p className="vs-n">30%+</p>
+                <p className="vs-l">
+                  reported conversion<sup>3</sup>
                 </p>
+                <p className="vs-r">30+ leads</p>
               </div>
             </div>
           </figure>
